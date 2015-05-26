@@ -35,7 +35,7 @@ After the QC process is finished, QC_sample.py will then merge the “passing”
 
 > See [Automated Emails](https://github.com/jlaw9/TRI_Dev/wiki/Setting-up-the-Server#automated-emails) for instructions on how to set up your server to send an email.
 
-![](pluginMedia/img/1.png)
+![](media/1.png)
 
 
 ## Installing the Plugin
@@ -48,7 +48,7 @@ After the QC process is finished, QC_sample.py will then merge the “passing”
 
 	> Settings -> Plugins -> click "Enabled" for QCRunTransfer
 
-	![](pluginMedia/img/Add_TS_Plugin.png)
+	![](media/Add_TS_Plugin.png)
 
 	QCRunTransfer should now be accessible as a plugin to run from a run report.
 
@@ -84,7 +84,7 @@ login.
 1. Select a sequencing run found on the “Data” tab, then
 “Completed Runs & Results” sub-tab.
 
-	![](pluginMedia/img/2.png)
+	![](media/2.png)
 
 1. Scroll down to the bottom of the selected run and click
 the button “Select plugins to run.” There you will see a list of plugins
@@ -92,18 +92,18 @@ available for this server. If the run is archived, unfortunately the
 plugin cannot be used. I have another script to push archived runs, but
 it must be run separately.
 
-	![](pluginMedia/img/3.png)
+	![](media/3.png)
 
 1. Select the plugin “QCRunTransfer.” If you do not see it,
 then the plugin has not yet been loaded onto your current server. See
 [Installing the Plugin](#installing-the-plugin) for instructions on how to download the
 plugin.
 
-	![](pluginMedia/img/4.png)
+	![](media/4.png)
 
 1. Run the plugin. 
 
-	![](pluginMedia/img/5.png)
+	![](media/5.png)
 
 	
 		> If your project is not found, then the project JSON file has not yet been made. I plan to add an option to the QC Plugin later on to set a project’s settings. For now, see the [Adding a new project](https://github.com/jlaw9/TRI_Dev/wiki/Adding-a-Project#adding-a-new-project) documentation.
@@ -116,13 +116,13 @@ plugin.
 	1. In the red box you can see the amount of space left in the mount or partition you are trying to push. 
 	In the top right of the plugin output box, you have options to access the plugin log, or delete the plugin result.
 
-		![](pluginMedia/img/6A.png)
+		![](media/6A.png)
 
 	1. There should be no errors and the MD5s should be green for all of the files. 
 	If something is wrong, try looking at the log file to see if its something you can fix. 
 	Otherwise contact me or your local bioinformatician ☺
 
-		![](pluginMedia/img/6B.png)
+		![](media/6B.png)
 	
 	1. TODO Most probable errors and how to fix them.
 
@@ -134,22 +134,22 @@ method to retrieve the output files:
 
 	1. Scroll down to the “Output Files” section of the run, then click on the little “H+”
 
-		![](pluginMedia/img/7A.png)
+		![](media/7A.png)
 
 	1. You should see something like this.
 
-		![](pluginMedia/img/7B.png)
+		![](media/7B.png)
 
 	1. Scroll down to the “plugin_out” directory.
 
-		![](pluginMedia/img/7C.png)
+		![](media/7C.png)
 
 	1. Click on the QCRunTransfer_out.XXX directory. 
 	The excel spreadsheet containing the QC metrics will be in that directory as “Sample_QC.xlsx” and “QC.log.” 
 	These two files will be copied back to this directory (run’s plugin dir) two times throughout the script. 
 	1) After each run is QC’d with each other and 2) after the runs are merged and those merged files are QC’d.
 
-		![](pluginMedia/img/7D.png)
+		![](media/7D.png)
 
 ## Understanding the Output
 
