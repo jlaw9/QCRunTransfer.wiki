@@ -1,8 +1,8 @@
-###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer#qcruntransfer-ion-torrent-plugin)
-* [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer#installing-the-plugin)
-* [Running the Plugin](https://github.com/jlaw9/QCRunTransfer#running-the-plugin)
-* [Understanding the Output](https://github.com/jlaw9/QCRunTransfer#understanding-the-output)
-* [Troubleshoot Errors](https://github.com/jlaw9/QCRunTransfer#troubleshoot-errors)
+###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#qcruntransfer-ion-torrent-plugin)
+* [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#installing-the-plugin)
+* [Running the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#running-the-plugin)
+* [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
+* [Troubleshoot Errors](https://github.com/jlaw9/QCRunTransfer/wiki/Home#troubleshoot-errors)
 
 ###[Overview](Home)
 * [Automated Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/Automated-Pipeline)
