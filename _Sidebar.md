@@ -4,7 +4,7 @@
 * [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
 * [Troubleshoot Errors](https://github.com/jlaw9/QCRunTransfer/wiki/Home#troubleshoot-errors)
 
-###[Overview](Home)
+###[Overview](https://github.com/jlaw9/TRI_Scripts/wiki/Home)
 * [Automated Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/Automated-Pipeline)
 * [Bioinformatics Glossary](https://github.com/jlaw9/TRI_Scripts/wiki/Bioinformatics_Glossary)
 
