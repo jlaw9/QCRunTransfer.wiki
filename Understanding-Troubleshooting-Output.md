@@ -10,6 +10,7 @@ Was there an error? Did you not get a spreadsheet? Did something fail QC that wa
 
 Here are the different possible scenarios of results or output from the QC scripts.
 - [Final Pass QC]() - "sample_status": "merged_pass"
+- [Not Enough Coverage]() - "sample_status": "pushed", "pending_merge", or "awaiting_more_sequencing"
 - [Run Fails QC]() - "sample_status": "pushed" or "pending_merge"
 - [Multiple runs fail the 3x3 table error rate cutoff]() - "sample_status": "pending_3x3_review"
    - [Finding the Culprit Runs]()
@@ -51,7 +52,19 @@ There are multiple reasons two runs from the same sample can fail the 3x3 table 
 
 #### What does an LOH event look like in a tumor sample?
 
-A tumor sample could have a large LOH (Loss Of Heterozygosity) event. LOH is most likely the result of 
+A tumor sample could have a large LOH (Loss Of Heterozygosity) event. LOH is most likely the result of a large deletion of a chromosome. You can usually judge if your tumor sample has an LOH event using the following techniques:
+- Allele frequency histogram.
+    Example of Normal allele frequency histogram
+    ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/B_033_N-1_histogram_JL_03302015.png)
+    Examples of LOH candidate histograms:
+    ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/B_033_T-1_histogram_JL_03302015.png)
+    ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/B_055_T-1_histogram_JL_03272015.png)
+- HET->WT and HET->HOM high cell counts.
+    ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/example_LOH_3x3s.png)
+- HET/HOM ratio skewed due to low number of HET variants.
+    ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/example_LOH_het_hom.png)
+
+When we develop a CNV (Copy Number Variation) pipeline for PNET and other datasets, LOH events will become much clearer.
 
 ### Select which runs pass/fail the QC process and merge them
 
