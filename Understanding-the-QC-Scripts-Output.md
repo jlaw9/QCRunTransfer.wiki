@@ -1,8 +1,8 @@
-Understanding and Troubleshooting the QC Scripts Output
+Understanding the QC Scripts Output
 =======================================================
 
 So you pushed a run to the analysis server, the QC scripts ran, and you got an email with a spreadsheet. Now what? 
-Was there an error? Did you not get a spreadsheet? Did something fail QC that was supposed to pass? 
+Did something fail QC that was supposed to pass? 
 
 - For an overview of the QC pipeline, see [Through the Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/Automated-Pipeline#through-the-pipeline). 
 - For a more in-depth description of every run metric, see the protocol [1.3 QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run). 
@@ -15,9 +15,8 @@ Here are the different possible scenarios of results or output from the QC scrip
 - [Multiple runs fail the 3x3 table error rate cutoff]() - "sample_status": "pending_3x3_review"
    - [Finding the Culprit Runs]()
    - [Tumor LOH?]() (Loss of Heterozygosity)
-- How to [select which runs pass/fail the QC process and merge them]()
-- How to [correct a mistake]() made by the QC scripts
-- [Troubleshooting a "status" of "failed"]()
+- [Select which runs pass/fail the QC process and merge them]()
+
 
 ### Email
 
@@ -48,26 +47,32 @@ There are multiple reasons two runs from the same sample can fail the 3x3 table 
 - The sequencing run or sample could've been labelled incorrectly otherwise known as a sample swap.
 - A Tumor sample from a tumor/normal comparison could have LOH (Loss of Heterozygosity). 
 
-#### Finding the culprit run(s)
+##### Finding the culprit run(s)
 
-#### What does an LOH event look like in a tumor sample?
+How do you know which run is causing the high error rate?
 
-A tumor sample could have a large LOH (Loss Of Heterozygosity) event. LOH is most likely the result of a large deletion of a chromosome. You can usually judge if your tumor sample has an LOH event using the following techniques:
+Unless you have more than two runs, there is almost no way to know. With more than two runs, you should be able to tell which run(s) is(are) consistently part of failing 3x3 tables. For example: consider the runs N-1, N-2 and N-3. N-1vsN-2 fail. N-1vsN-3 pass. N-2vsN-3 fail. By these three runs, you can tell that N-1 and N-3 pass when compared to each other and N-2 fails when it's compared to the other runs. Therefore, N-2 is the failing run, and N-1 and N-3 pass.
+
+Once you have figured out which runs are passing, [select which runs pass/fail the QC process and merge them]().
+
+##### What does an LOH event look like in a tumor sample?
+
+A tumor sample could have a large LOH (Loss Of Heterozygosity) event. LOH is most likely the result of a large deletion of a chromosome. High levels of stroma (normal cells) mixed in with your tumor cells can also lead to LOH-like results. You can usually judge if your tumor sample has an LOH event using the following techniques:
 - Allele frequency histogram.
-    Example of Normal allele frequency histogram
+    Example of Normal allele frequency histogram:
     ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/B_033_N-1_histogram_JL_03302015.png)
     Examples of LOH candidate histograms:
     ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/B_033_T-1_histogram_JL_03302015.png)
     ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/B_055_T-1_histogram_JL_03272015.png)
-- HET->WT and HET->HOM high cell counts.
+- HET->WT and HET->HOM high cell counts. These cells will have elevated numbers of changes because if the Tumor has a large deletion, it is left with only one allele at a location where it was heterozygous for two alleles. The tumor will show up as either homozygous reference (WT) or homozygous mutant (HOM) while the normal will stay heterozygous for both alleles (HET). Therefore the increase in HET->WT and HET->HOM cell counts.
     ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/example_LOH_3x3s.png)
-- HET/HOM ratio skewed due to low number of HET variants.
+- HET/HOM ratio skewed due to low number of HET variants. Normally we would expect the HET/HOM ratio to be around 1.5, but if many HET variants are counted as HOM, we would expect the ratio to decrease (-HET/+HOM).
     ![](https://raw.githubusercontent.com/wiki/jlaw9/QCRunTransfer/media/example_LOH_het_hom.png)
 
 When we develop a CNV (Copy Number Variation) pipeline for PNET and other datasets, LOH events will become much clearer.
 
 ### Select which runs pass/fail the QC process and merge them
 
-### Correct a mistake 
+`QC_sample.py` will merge only the runs that pass both the individual run cutoffs and the 3x3 table error rate cutoff. 
 
-### Troubleshooting a "status" of "failed"
+To change the pass/fail status of a run, locate the run's JSON file (see [Sample and Run Organization](https://github.com/jlaw9/TRI_Scripts/wiki/1.1-Organize-Sequencing-Files#sample-and-run-organization) for help on locating your sample or run), open it using a text editor such as vim or nano, and set the "pass_fail_status" and/or "pass_fail_3x3_status" to either "pass" or "FAIL". Next open the sample JSON file, and set "sample_status" = "pending_merge", and "status" = "pending". Finally, either run `tri_driver.py`, or wait for the cron job to find and run this sample. 
