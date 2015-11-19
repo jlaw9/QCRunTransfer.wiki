@@ -22,6 +22,7 @@
 
 ###[TRI Dev](https://github.com/jlaw9/TRI_Dev/wiki)
 * [Adding a Project](https://github.com/jlaw9/TRI_Dev/wiki/Adding-a-Project)
+* [Creating a New Plugin](https://github.com/jlaw9/TRI_Dev/wiki/Creating-a-New-Plugin)
 * [Data Management](https://github.com/jlaw9/TRI_Dev/wiki/TRI-Data-Management)
 	* [Data Management Scripts](https://github.com/jlaw9/TRI_Dev/tree/master/Data_Management#data-management-scripts)
 * [Ion Reporter](https://github.com/jlaw9/TRI_Dev/wiki/Ion-Reporter)
